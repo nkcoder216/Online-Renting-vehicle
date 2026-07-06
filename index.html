@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GoWheels - Rent Your Dream Ride</title>
+    <!-- Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#2563eb', // Blue
+                        secondary: '#1e293b', // Dark slate
+                        accent: '#f59e0b', // Amber
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Smooth scrolling */
+        html { scroll-behavior: smooth; }
+        /* Hide scrollbar for category menu */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans">
+
+    <!-- Navigation Bar -->
+    <nav class="bg-white shadow-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center gap-2 cursor-pointer" onclick="window.scrollTo(0,0)">
+                    <i class="fa-solid fa-car-side text-3xl text-primary"></i>
+                    <span class="font-bold text-2xl tracking-tight text-secondary">Go<span class="text-primary">Wheels</span></span>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" class="text-gray-600 hover:text-primary font-medium transition">Home</a>
+                    <a href="#vehicles" class="text-gray-600 hover:text-primary font-medium transition">Vehicles</a>
+                    <a href="#how-it-works" class="text-gray-600 hover:text-primary font-medium transition">How it Works</a>
+                    <a href="#contact" class="text-gray-600 hover:text-primary font-medium transition">Contact</a>
+                </div>
+
+                <!-- Call to Action -->
+                <div class="hidden md:block">
+                    <a href="#vehicles" class="bg-primary text-white px-5 py-2 rounded-full font-medium hover:bg-blue-700 transition shadow-lg shadow-blue-500/30">Book Now</a>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-gray-600 hover:text-primary focus:outline-none">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu (Hidden by default) -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#home" class="block px-3 py-2 text-base font-medium text-gray-700 hover:text-primary hover:bg-gray-50 rounded-md">Home</a>
+                <a href="#vehicles" class="block px-3 py-2 text-base font-medium text-gray-700 hover:text-primary hover:bg-gray-50 rounded-md">Vehicles</a>
+                <a href="#how-it-works" class="block px-3 py-2 text-base font-medium text-gray-700 hover:text-primary hover:bg-gray-50 rounded-md">How it Works</a>
+                <a href="#contact" class="block px-3 py-2 text-base font-medium text-gray-700 hover:text-primary hover:bg-gray-50 rounded-md">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative bg-secondary overflow-hidden">
+        <div class="absolute inset-0">
+            <img src="https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&w=1920&q=80" alt="Driving on an open road" class="w-full h-full object-cover opacity-40">
+        </div>
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 lg:py-32 flex flex-col items-center text-center">
+            <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold text-white mb-6 leading-tight">
+                Your Journey, <br class="hidden md:block">
+                <span class="text-primary">Your Way.</span>
+            </h1>
+            <p class="text-lg md:text-xl text-gray-200 mb-10 max-w-2xl">
+                Choose from our wide range of premium cars, sturdy SUVs, and zippy bikes. Rent a vehicle easily and hit the road in minutes.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4">
+                <a href="#vehicles" class="bg-primary text-white px-8 py-3 rounded-full font-bold text-lg hover:bg-blue-700 transition shadow-lg shadow-blue-500/50 flex items-center justify-center gap-2">
+                    Browse Vehicles <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Filter & Vehicles Section -->
+    <section id="vehicles" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-secondary mb-4">Our Fleet</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Find the perfect vehicle for your next adventure, whether it's a daily commute or a weekend getaway.</p>
+            </div>
+
+            <!-- Categories -->
+            <div class="flex overflow-x-auto no-scrollbar gap-4 justify-start md:justify-center mb-10 pb-2">
+                <button onclick="filterVehicles('all')" class="category-btn active px-6 py-2 rounded-full font-medium bg-primary text-white shadow-md transition whitespace-nowrap" data-category="all">All Vehicles</button>
+                <button onclick="filterVehicles('car')" class="category-btn px-6 py-2 rounded-full font-medium bg-white text-gray-700 border border-gray-200 hover:border-primary hover:text-primary transition whitespace-nowrap shadow-sm" data-category="car"><i class="fa-solid fa-car mr-2"></i>Cars</button>
+                <button onclick="filterVehicles('suv')" class="category-btn px-6 py-2 rounded-full font-medium bg-white text-gray-700 border border-gray-200 hover:border-primary hover:text-primary transition whitespace-nowrap shadow-sm" data-category="suv"><i class="fa-solid fa-truck-pickup mr-2"></i>SUVs</button>
+                <button onclick="filterVehicles('bike')" class="category-btn px-6 py-2 rounded-full font-medium bg-white text-gray-700 border border-gray-200 hover:border-primary hover:text-primary transition whitespace-nowrap shadow-sm" data-category="bike"><i class="fa-solid fa-motorcycle mr-2"></i>Bikes</button>
+                <button onclick="filterVehicles('luxury')" class="category-btn px-6 py-2 rounded-full font-medium bg-white text-gray-700 border border-gray-200 hover:border-primary hover:text-primary transition whitespace-nowrap shadow-sm" data-category="luxury"><i class="fa-solid fa-gem mr-2"></i>Luxury</button>
+            </div>
+
+            <!-- Vehicle Grid -->
+            <div id="vehicle-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+                <!-- Vehicles will be injected here by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- How it Works -->
+    <section id="how-it-works" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold text-secondary mb-4">How GoWheels Works</h2>
+                <p class="text-gray-600">Rent a vehicle in three simple steps.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 text-center">
+                <!-- Step 1 -->
+                <div class="flex flex-col items-center">
+                    <div class="w-20 h-20 bg-blue-50 text-primary rounded-full flex items-center justify-center text-3xl mb-6 shadow-inner">
+                        <i class="fa-solid fa-map-location-dot"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-secondary mb-2">1. Choose Location & Date</h3>
+                    <p class="text-gray-600">Select where you want to pick up the vehicle and set your rental dates.</p>
+                </div>
+                <!-- Step 2 -->
+                <div class="flex flex-col items-center">
+                    <div class="w-20 h-20 bg-blue-50 text-primary rounded-full flex items-center justify-center text-3xl mb-6 shadow-inner">
+                        <i class="fa-solid fa-car"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-secondary mb-2">2. Pick Your Vehicle</h3>
+                    <p class="text-gray-600">Browse our wide range of cars, bikes, and SUVs and choose the one that fits your needs.</p>
+                </div>
+                <!-- Step 3 -->
+                <div class="flex flex-col items-center">
+                    <div class="w-20 h-20 bg-blue-50 text-primary rounded-full flex items-center justify-center text-3xl mb-6 shadow-inner">
+                        <i class="fa-solid fa-key"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-secondary mb-2">3. Book & Drive</h3>
+                    <p class="text-gray-600">Confirm your booking, pick up the keys, and enjoy your journey!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact" class="bg-secondary text-gray-300 py-12 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-4 gap-8">
+            <div class="col-span-1 md:col-span-2">
+                <div class="flex items-center gap-2 mb-4">
+                    <i class="fa-solid fa-car-side text-2xl text-primary"></i>
+                    <span class="font-bold text-2xl text-white tracking-tight">Go<span class="text-primary">Wheels</span></span>
+                </div>
+                <p class="text-sm mb-6 max-w-sm">Premium online vehicle rental platform. We provide the best cars and bikes at affordable prices to make your travel hassle-free.</p>
+                <div class="flex space-x-4">
+                    <a href="#" class="text-gray-400 hover:text-white transition"><i class="fa-brands fa-facebook text-xl"></i></a>
+                    <a href="#" class="text-gray-400 hover:text-white transition"><i class="fa-brands fa-instagram text-xl"></i></a>
+                    <a href="#" class="text-gray-400 hover:text-white transition"><i class="fa-brands fa-twitter text-xl"></i></a>
+                </div>
+            </div>
+            
+            <div>
+                <h4 class="text-white font-bold mb-4">Quick Links</h4>
+                <ul class="space-y-2 text-sm">
+                    <li><a href="#home" class="hover:text-primary transition">Home</a></li>
+                    <li><a href="#vehicles" class="hover:text-primary transition">Vehicles</a></li>
+                    <li><a href="#how-it-works" class="hover:text-primary transition">How it Works</a></li>
+                    <li><a href="#" class="hover:text-primary transition">Terms & Conditions</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="text-white font-bold mb-4">Contact Info</h4>
+                <ul class="space-y-3 text-sm">
+                    <li class="flex items-center gap-3"><i class="fa-solid fa-phone text-primary"></i> +91 98765 43210</li>
+                    <li class="flex items-center gap-3"><i class="fa-solid fa-envelope text-primary"></i> info@gowheels.in</li>
+                    <li class="flex items-start gap-3"><i class="fa-solid fa-location-dot text-primary mt-1"></i> Tech Park, Sector 62,<br>Noida, India</li>
+                </ul>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 pt-8 border-t border-gray-700 text-sm text-center">
+            <p>&copy; 2026 GoWheels Assignment. Created by a student.</p>
+        </div>
+    </footer>
+
+    <!-- Booking Modal -->
+    <div id="booking-modal" class="fixed inset-0 bg-black bg-opacity-60 z-[60] hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full overflow-hidden transform transition-all">
+            <div class="bg-primary p-4 text-white flex justify-between items-center">
+                <h3 class="font-bold text-lg">Confirm Booking</h3>
+                <button onclick="closeModal()" class="text-white hover:text-gray-200 focus:outline-none">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+            </div>
+            <div class="p-6">
+                <div id="modal-vehicle-info" class="mb-6 flex items-center gap-4">
+                    <!-- Injected by JS -->
+                </div>
+                <form onsubmit="confirmBooking(event)" class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Full Name</label>
+                        <input type="text" required class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-primary focus:border-primary outline-none transition">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Phone Number</label>
+                        <input type="tel" required class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-primary focus:border-primary outline-none transition">
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Start Date</label>
+                            <input type="date" required class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-primary focus:border-primary outline-none transition">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Days</label>
+                            <input type="number" min="1" value="1" required class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-primary focus:border-primary outline-none transition">
+                        </div>
+                    </div>
+                    <button type="submit" class="w-full bg-primary text-white font-bold py-3 rounded-lg hover:bg-blue-700 transition mt-4">
+                        Confirm Request
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Toast -->
+    <div id="toast" class="fixed bottom-5 right-5 bg-green-500 text-white px-6 py-3 rounded-lg shadow-lg transform translate-y-20 opacity-0 transition-all duration-300 z-[70] flex items-center gap-3">
+        <i class="fa-solid fa-circle-check text-xl"></i>
+        <div>
+            <h4 class="font-bold">Booking Requested!</h4>
+            <p class="text-sm">We will contact you shortly.</p>
+        </div>
+    </div>
+
+    <!-- Application Logic -->
+    <script>
+        // Mobile Menu Toggle
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        // Vehicle Data
+        const vehicles = [
+            { id: 1, name: 'Maruti Suzuki Swift', type: 'car', seats: 5, trans: 'Manual', price: 1200, img: 'https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?auto=format&fit=crop&w=600&q=80' },
+            { id: 2, name: 'Hyundai i20', type: 'car', seats: 5, trans: 'Automatic', price: 1500, img: 'https://images.unsplash.com/photo-1550355291-bbee04a92027?auto=format&fit=crop&w=600&q=80' },
+            { id: 3, name: 'Mahindra Thar', type: 'suv', seats: 4, trans: 'Manual 4x4', price: 3500, img: 'https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=600&q=80' },
+            { id: 4, name: 'Toyota Fortuner', type: 'suv', seats: 7, trans: 'Automatic', price: 4500, img: 'https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=600&q=80' },
+            { id: 5, name: 'Royal Enfield Classic', type: 'bike', seats: 2, trans: 'Manual', price: 800, img: 'https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=600&q=80' },
+            { id: 6, name: 'Honda Activa 6G', type: 'bike', seats: 2, trans: 'Automatic', price: 400, img: 'https://images.unsplash.com/photo-1620802051772-51c62f2bc7e4?auto=format&fit=crop&w=600&q=80' },
+            { id: 7, name: 'Mercedes-Benz C-Class', type: 'luxury', seats: 5, trans: 'Automatic', price: 8000, img: 'https://images.unsplash.com/photo-1503376713246-ce74676be323?auto=format&fit=crop&w=600&q=80' },
+            { id: 8, name: 'BMW 5 Series', type: 'luxury', seats: 5, trans: 'Automatic', price: 9500, img: 'https://images.unsplash.com/photo-1555353540-64fd8b373ca2?auto=format&fit=crop&w=600&q=80' }
+        ];
+
+        // Render Vehicles
+        function renderVehicles(filterType = 'all') {
+            const grid = document.getElementById('vehicle-grid');
+            grid.innerHTML = ''; // Clear current
+
+            const filteredVehicles = filterType === 'all' 
+                ? vehicles 
+                : vehicles.filter(v => v.type === filterType);
+
+            filteredVehicles.forEach(vehicle => {
+                const card = document.createElement('div');
+                card.className = 'bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden hover:shadow-xl transition-all duration-300 group';
+                
+                // Icon Logic
+                let typeIcon = '';
+                if(vehicle.type === 'car') typeIcon = 'fa-car';
+                if(vehicle.type === 'suv') typeIcon = 'fa-truck-pickup';
+                if(vehicle.type === 'bike') typeIcon = 'fa-motorcycle';
+                if(vehicle.type === 'luxury') typeIcon = 'fa-gem';
+
+                card.innerHTML = `
+                    <div class="relative h-48 overflow-hidden bg-gray-200">
+                        <img src="${vehicle.img}" alt="${vehicle.name}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <div class="absolute top-3 right-3 bg-white px-3 py-1 rounded-full text-xs font-bold text-gray-700 shadow flex items-center gap-1">
+                            <i class="fa-solid ${typeIcon} text-primary"></i> ${vehicle.type.toUpperCase()}
+                        </div>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="font-bold text-lg text-secondary mb-1">${vehicle.name}</h3>
+                        <div class="flex items-center gap-4 text-sm text-gray-500 mb-4">
+                            <span class="flex items-center gap-1"><i class="fa-solid fa-user-group text-gray-400"></i> ${vehicle.seats}</span>
+                            <span class="flex items-center gap-1"><i class="fa-solid fa-gear text-gray-400"></i> ${vehicle.trans}</span>
+                        </div>
+                        <div class="flex justify-between items-end mt-4 pt-4 border-t border-gray-100">
+                            <div>
+                                <span class="text-xs text-gray-500">Starting from</span>
+                                <div class="font-bold text-xl text-primary">₹${vehicle.price}<span class="text-sm text-gray-500 font-normal">/day</span></div>
+                            </div>
+                            <button onclick="openModal(${vehicle.id})" class="bg-primary text-white px-4 py-2 rounded-lg font-medium hover:bg-blue-700 transition shadow-md shadow-blue-500/20">
+                                Rent Now
+                            </button>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // Filter Logic
+        function filterVehicles(type) {
+            // Update active button styling
+            const buttons = document.querySelectorAll('.category-btn');
+            buttons.forEach(btn => {
+                if (btn.dataset.category === type) {
+                    btn.classList.add('bg-primary', 'text-white', 'shadow-md');
+                    btn.classList.remove('bg-white', 'text-gray-700', 'border-gray-200');
+                } else {
+                    btn.classList.remove('bg-primary', 'text-white', 'shadow-md');
+                    btn.classList.add('bg-white', 'text-gray-700', 'border-gray-200');
+                }
+            });
+            // Re-render
+            renderVehicles(type);
+        }
+
+        // Modal Logic
+        const modal = document.getElementById('booking-modal');
+        function openModal(vehicleId) {
+            const vehicle = vehicles.find(v => v.id === vehicleId);
+            const infoDiv = document.getElementById('modal-vehicle-info');
+            infoDiv.innerHTML = `
+                <img src="${vehicle.img}" class="w-20 h-20 object-cover rounded-lg">
+                <div>
+                    <h4 class="font-bold text-secondary">${vehicle.name}</h4>
+                    <p class="text-primary font-bold">₹${vehicle.price} / day</p>
+                </div>
+            `;
+            modal.classList.remove('hidden');
+        }
+
+        function closeModal() {
+            modal.classList.add('hidden');
+        }
+
+        function confirmBooking(e) {
+            e.preventDefault();
+            closeModal();
+            // Show Toast
+            const toast = document.getElementById('toast');
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+            
+            e.target.reset(); // Reset form
+        }
+
+        // Initial Render
+        renderVehicles();
+    </script>
+</body>
+</html>
